@@ -681,10 +681,17 @@ MonoBehaviour:
   sprites:
   - {fileID: 21300000, guid: 990231b5b08ad7347b9732f29f788fb5, type: 3}
   - {fileID: 21300000, guid: c9adcfacb8ef6794799aa3cf27d0934d, type: 3}
-  - {fileID: 21300000, guid: 89e4236695b7e2d4897b2d93ab694042, type: 3}
+  deadSprite: {fileID: 21300000, guid: 89e4236695b7e2d4897b2d93ab694042, type: 3}
   strength: 5
   gravity: -9.81
   tilt: 5
+  flySound: {fileID: 8300000, guid: e47e6c2aca5645540a0bceb09d86cd81, type: 3}
+  hitSound: {fileID: 8300000, guid: 64a8f424792ff134a9f5d992ab16090a, type: 3}
+  scoreSound: {fileID: 8300000, guid: 7b77d2c4a0b33ad4f87d0071c35d5412, type: 3}
+  scoreVolume: 0.5
+  flyVolume: 0.5
+  hitVolume: 1
+  flyPitch: 1
 --- !u!61 &527830929
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -181,6 +181,10 @@ MonoBehaviour:
   height: 8
   mineCount: 10
   score: 0
+  correctSound: {fileID: 8300000, guid: e47e6c2aca5645540a0bceb09d86cd81, type: 3}
+  wrongSound: {fileID: 8300000, guid: 3f4b7b3247db19a459b62107a4faa205, type: 3}
+  winSound: {fileID: 8300000, guid: 7b77d2c4a0b33ad4f87d0071c35d5412, type: 3}
+  volume: 1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

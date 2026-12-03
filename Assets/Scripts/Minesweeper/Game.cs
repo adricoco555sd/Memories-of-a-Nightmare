@@ -10,6 +10,14 @@ public class Game : MonoBehaviour
     public int mineCount = 32;
     public int score = 0;
 
+    [Header("Sonidos")]
+    public AudioClip correctSound;   // casilla libre y bandera
+    public AudioClip wrongSound;     // mina
+    public AudioClip winSound;
+    [Range(0f, 1f)] public float volume = 1f;
+
+    private AudioSource audioSource;
+
     private Board board;
     private CellGrid grid;
     private bool gameover;
@@ -25,6 +33,13 @@ public class Game : MonoBehaviour
     {
         Application.targetFrameRate = 60;
         board = GetComponentInChildren<Board>();
+
+        // Busca un AudioSource en el objeto; si no hay, lo crea
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null) {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+        audioSource.playOnAwake = false;
     }
 
     private void Start()
@@ -74,6 +89,13 @@ public class Game : MonoBehaviour
         }
     }
 
+    private void PlaySound(AudioClip clip)
+    {
+        if (clip != null && audioSource != null) {
+            audioSource.PlayOneShot(clip, volume);
+        }
+    }
+
     private void Reveal()
     {
         if (TryGetCellAtMousePosition(out Cell cell))
@@ -97,15 +119,18 @@ public class Game : MonoBehaviour
         switch (cell.type)
         {
             case Cell.Type.Mine:
+                PlaySound(wrongSound);      // sonido de error
                 Explode(cell);
                 break;
 
             case Cell.Type.Empty:
+                PlaySound(correctSound);    // sonido correcto
                 StartCoroutine(Flood(cell));
                 CheckWinCondition();
                 break;
 
             default:
+                PlaySound(correctSound);    // sonido correcto
                 cell.revealed = true;
                 CheckWinCondition();
                 break;
@@ -148,6 +173,12 @@ public class Game : MonoBehaviour
         if (cell.revealed) return;
 
         cell.flagged = !cell.flagged;
+
+        // Al poner una bandera suena el mismo sonido que una casilla correcta
+        if (cell.flagged) {
+            PlaySound(correctSound);
+        }
+
         board.Draw(grid);
     }
 
@@ -268,6 +299,7 @@ public class Game : MonoBehaviour
         }
 
         win = true;
+        PlaySound(winSound);
         score += 10;
         PlayerData.AddScore(10); 
         Debug.Log(score);
