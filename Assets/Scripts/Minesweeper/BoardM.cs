@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 [RequireComponent(typeof(Tilemap))]
-public class Board : MonoBehaviour
+public class BoardM : MonoBehaviour
 {
     public Tilemap tilemap { get; private set; }
 

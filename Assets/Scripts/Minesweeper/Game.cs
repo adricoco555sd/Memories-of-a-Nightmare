@@ -18,7 +18,7 @@ public class Game : MonoBehaviour
 
     private AudioSource audioSource;
 
-    private Board board;
+    private BoardM board;
     private CellGrid grid;
     private bool gameover;
     private bool win;
@@ -32,7 +32,7 @@ public class Game : MonoBehaviour
     private void Awake()
     {
         Application.targetFrameRate = 60;
-        board = GetComponentInChildren<Board>();
+        board = GetComponentInChildren<BoardM>();
 
         // Busca un AudioSource en el objeto; si no hay, lo crea
         audioSource = GetComponent<AudioSource>();
